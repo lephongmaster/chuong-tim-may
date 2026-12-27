@@ -119,7 +119,7 @@ const post = async (p) => {
     try { await fetch(SRV + '/ping', { mode: 'no-cors', cache: 'no-store' }); blind = true; return { ok: 1, blind: 1 }; } catch { return { ok: 0, net: 1 }; }
   } finally { clearTimeout(t); }
 };
-const ringOnce = id => post({ title: 'ĐANG TÌM CHIẾC iPHONE NÀY', body: 'Máy kia đang bấm chuông tìm máy này.', level: 'critical', volume: '10', sound: 'alarm', call: '1', group: 'chuong-tim-may', isArchive: '0', id });
+const ringOnce = id => post({ title: 'ĐANG TÌM CHIẾC iPHONE NÀY', body: 'Máy kia đang bấm chuông tìm máy này.', level: 'critical', volume: '10', sound: (['horn','alarm','electronic','fanfare','bell'].includes(localStorage.getItem('ctm.sound')) ? localStorage.getItem('ctm.sound') : 'horn'), call: '1', group: 'chuong-tim-may', isArchive: '0', id });
 
 /* ---- màn chính ---- */
 let R = null, lock = null, note = null, first = false;
@@ -262,10 +262,10 @@ const dead = () => {
 const li = (id, i, t, x = '') => `<button class="li" id="${id}"><span class="g">${i}</span><b>${t}</b><em>${x}</em></button>`;
 const settings = async () => {
   const f = await canFace();
-  open(`<h2>Cài đặt</h2><label class="hint" for="nn">Tên máy kia</label><input type="text" id="nn" maxlength="30" autocomplete="off" value="${esc(M.n)}">
+  open(`<h2>Cài đặt</h2><label class="hint" for="nn">Tên máy kia</label><input type="text" id="nn" maxlength="30" autocomplete="off" value="${esc(M.n)}"><label class="hint" for="snd">Âm khi máy này bấm tìm</label><select id="snd" style="display:block;width:100%;padding:12px;border:1px solid #36644f;border-radius:14px;background:#103c2b;color:#fff;margin:8px 0 16px;font:inherit"><option value="horn">Còi (horn)</option><option value="alarm">Báo động (alarm)</option><option value="electronic">Điện tử (electronic)</option><option value="fanfare">Kèn (fanfare)</option><option value="bell">Chuông (bell)</option></select>
   <div class="ls">${li('re', ic.qr, 'Quét lại mã máy kia')}${li('pc', ic.lock, 'Đổi mã khóa')}${f ? li('fc', ic.face, 'Mở bằng Face ID', V.b ? 'Đang bật' : 'Đang tắt') : ''}${li('st', ic.off2, 'Mất hẳn một máy')}</div>
   ${ios ? `<a class="txt mid1" href="${STORE}" target="_blank" rel="noopener">Cài Bark cho máy này</a>` : ''}<button class="big a" id="sv">Xong</button>`);
-  const nameIt = async () => { const n = $('#nn').value.trim() || 'iPhone kia'; if (M && n !== M.n) { M.n = n; await putData(); who(); } };
+  const snd = $('#snd'); snd.value = ['horn','alarm','electronic','fanfare','bell'].includes(localStorage.getItem('ctm.sound')) ? localStorage.getItem('ctm.sound') : 'horn'; snd.onchange = () => localStorage.setItem('ctm.sound', snd.value); const nameIt = async () => { const n = $('#nn').value.trim() || 'iPhone kia'; if (M && n !== M.n) { M.n = n; await putData(); who(); } };
   $('#sv').onclick = async () => { await nameIt(); close(); }; $('#sheet .dim').onclick = async () => { await nameIt(); close(); };
   $('#re').onclick = () => { close(); pair(); }; $('#pc').onclick = () => { close(); newPin(async p => { await putPin(p); toast('Đã đổi mã khóa'); }, () => {}); }; $('#st').onclick = stolen;
   if ($('#fc')) $('#fc').onclick = async () => { const e = $('#fc em'); if (V.b) { delete V.b; keep(); e.textContent = 'Đang tắt'; } else try { await faceOn(); e.textContent = 'Đang bật'; } catch { e.textContent = 'Chưa bật được'; } };
