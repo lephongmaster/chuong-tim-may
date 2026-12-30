@@ -147,6 +147,8 @@ h2{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wr
 .dots i.on{width:26px;background:var(--btn)}
 input[type=text]{width:100%;height:60px;border-radius:20px;border:2px solid var(--line);background:var(--card);padding:0 18px;font-size:20px;font-weight:600;user-select:text;-webkit-user-select:text}
 input[type=text]:focus{outline:0;border-color:var(--ink)}
+select{appearance:none;-webkit-appearance:none;display:block;width:100%;height:60px;border-radius:20px;border:2px solid var(--line);background:linear-gradient(45deg,transparent 50%,var(--soft) 50%) right 28px top 24px/9px 9px no-repeat,linear-gradient(-45deg,transparent 50%,var(--soft) 50%) right 19px top 24px/9px 9px no-repeat,var(--card);padding:0 46px 0 18px;font-family:inherit;font-size:18px;font-weight:600;color:inherit}
+select:focus{outline:0;border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:46px;padding:8px 18px;border-radius:23px;background:var(--line);font-weight:500}
 .chips button:active{transform:scale(.95)}

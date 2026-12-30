@@ -1,5 +1,5 @@
 'use strict';
-/* Chuông Tìm Máy: bấm nút, máy kia (đã cài Bark) reo mức Critical Alert, to hết cỡ. */
+/* Tìm iPhone: bấm nút, máy kia (đã cài Bark) reo mức Critical Alert, to hết cỡ. */
 (() => {
 const SRV = 'https://api.day.app', GAP = window.__GAP || 32e3, MAX = 20, IDLE = window.__IDLE || 12e4, STORE = 'https://apps.apple.com/app/id1403753865', FIND = 'https://www.icloud.com/find';
 const $ = s => document.querySelector(s), app = $('#app'), flood = $('#flood'), sheet = $('#sheet');
@@ -41,7 +41,7 @@ const canFace = async () => { try { return !!(window.PublicKeyCredential && awai
 const prfKey = async r => aes(await C.digest('SHA-256', new Uint8Array([...T8.encode('ctm-face'), ...new Uint8Array(r)])));
 const faceAsk = async (id, salt) => { const c = await navigator.credentials.get({ publicKey: { challenge: rnd(32), timeout: 60e3, userVerification: 'required', allowCredentials: [{ type: 'public-key', id, transports: ['internal'] }], extensions: { prf: { eval: { first: salt } } } } }); return c.getClientExtensionResults().prf?.results?.first; };
 const faceOn = async () => {
-  const salt = rnd(32), c = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: 'Chuông Tìm Máy' }, user: { id: rnd(16), name: 'Chuông Tìm Máy', displayName: 'Chuông Tìm Máy' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], timeout: 60e3, authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'preferred', userVerification: 'required' }, extensions: { prf: { eval: { first: salt } } } } });
+  const salt = rnd(32), c = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: 'Tìm iPhone' }, user: { id: rnd(16), name: 'Tìm iPhone', displayName: 'Tìm iPhone' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], timeout: 60e3, authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'preferred', userVerification: 'required' }, extensions: { prf: { eval: { first: salt } } } } });
   const x = c.getClientExtensionResults().prf, r = x?.results?.first || (x?.enabled ? await faceAsk(c.rawId, salt) : null);
   if (!r) throw new Error('khong-prf');
   V.b = { i: b64(c.rawId), s: b64(salt), w: await seal(await prfKey(r), D) }; keep();
@@ -96,7 +96,7 @@ const artInstall = () => `<svg viewBox="0 0 340 300" role="img" aria-label="Ch�
   <rect x="14" y="174" width="112" height="34" rx="9" fill="#ffd21f"/>${T(20, 194, 8.4, 'Thêm vào Màn hình chính', '#063a25', 700)}
   <rect x="14" y="214" width="112" height="30" rx="9" fill="#fff"/>${T(23, 233, 10, 'Thêm dấu trang', '#55766a', 500)}
   <rect x="20" y="40" width="100" height="9" rx="4.5" fill="#e3f3e8"/><rect x="20" y="58" width="72" height="9" rx="4.5" fill="#e3f3e8"/>`)}
-  <g class="pl"><rect x="240" y="22" width="92" height="106" rx="24" fill="#063a25" opacity=".12"/>${mini(255, 32, 62)}${T(286, 114, 11.5, 'Chuông', 'currentColor', 700, 'middle')}</g>
+  <g class="pl"><rect x="240" y="22" width="92" height="106" rx="24" fill="#063a25" opacity=".12"/>${mini(255, 32, 62)}${T(286, 114, 11.5, 'Tìm iPhone', 'currentColor', 700, 'middle')}</g>
   <g class="fing"><circle cx="229" cy="214" r="17" fill="#e2571b" opacity=".28"/><circle cx="229" cy="214" r="9.5" fill="#e2571b"/></g></svg>`;
 const artScan = () => `<svg viewBox="0 0 340 300" role="img" aria-label="Máy này quét mã QR trong app Bark trên máy kia">${phone(22, 26, 124, `${T(62, 46, 11, 'Bark', '#063a25', 700, 'middle')}<rect x="17" y="60" width="90" height="90" rx="12" fill="#fff" stroke="#cfe6d7" stroke-width="2"/>${qrArt(27, 70, 70)}<rect x="17" y="164" width="90" height="8" rx="4" fill="#e3f3e8"/><rect x="29" y="180" width="66" height="8" rx="4" fill="#e3f3e8"/>`, -5)}
   ${phone(192, 26, 124, `<rect x="5.6" y="5.6" width="112.8" height="241.8" rx="16" fill="#063a25"/><rect x="19" y="72" width="86" height="86" rx="16" fill="#fff"/>${qrArt(30, 83, 64)}<rect x="17" y="70" width="90" height="90" rx="18" fill="none" stroke="#ffd21f" stroke-width="5"/><g class="beam"><rect x="24" y="80" width="76" height="4" rx="2" fill="#e2571b"/></g><rect x="29" y="196" width="66" height="8" rx="4" fill="#fff" opacity=".35"/>`, 5)}
@@ -133,7 +133,7 @@ const home = () => {
 };
 const mode = m => { const v = $('.home'); v.classList.remove('idle', 'ring', 'done'); v.classList.add(m); };
 const links = extra => `<div class="lk"><a class="txt" href="${MAP}" rel="noopener"${ios ? '' : ' target="_blank"'}>Xem bản đồ</a>${extra}</div>`;
-const who = t => { $('.who small').textContent = t || (M ? 'Bấm để tìm' : 'Đang khóa'); $('#nm').textContent = M ? M.n : 'Chuông Tìm Máy'; };
+const who = t => { $('.who small').textContent = t || (M ? 'Bấm để tìm' : 'Đang khóa'); $('#nm').textContent = M ? M.n : 'Tìm iPhone'; };
 const say = (b, s) => { const e = $('#say'), h = `<b>${b}</b>${s ? `<span>${s}</span>` : ''}`; if (e && e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; } };
 const idle = () => {
   mode('idle'); who();
@@ -262,7 +262,7 @@ const dead = () => {
 const li = (id, i, t, x = '') => `<button class="li" id="${id}"><span class="g">${i}</span><b>${t}</b><em>${x}</em></button>`;
 const settings = async () => {
   const f = await canFace();
-  open(`<h2>Cài đặt</h2><label class="hint" for="nn">Tên máy kia</label><input type="text" id="nn" maxlength="30" autocomplete="off" value="${esc(M.n)}"><label class="hint" for="snd">Âm khi máy này bấm tìm</label><select id="snd" style="display:block;width:100%;padding:12px;border:1px solid #36644f;border-radius:14px;background:#103c2b;color:#fff;margin:8px 0 16px;font:inherit"><option value="horn">Còi (horn)</option><option value="alarm">Báo động (alarm)</option><option value="electronic">Điện tử (electronic)</option><option value="fanfare">Kèn (fanfare)</option><option value="bell">Chuông (bell)</option></select>
+  open(`<h2>Cài đặt</h2><label class="hint" for="nn">Tên máy kia</label><input type="text" id="nn" maxlength="30" autocomplete="off" value="${esc(M.n)}"><label class="hint" for="snd">Âm khi máy này bấm tìm</label><select id="snd"><option value="horn">Còi (horn)</option><option value="alarm">Báo động (alarm)</option><option value="electronic">Điện tử (electronic)</option><option value="fanfare">Kèn (fanfare)</option><option value="bell">Chuông (bell)</option></select>
   <div class="ls">${li('re', ic.qr, 'Quét lại mã máy kia')}${li('pc', ic.lock, 'Đổi mã khóa')}${f ? li('fc', ic.face, 'Mở bằng Face ID', V.b ? 'Đang bật' : 'Đang tắt') : ''}${li('st', ic.off2, 'Mất hẳn một máy')}</div>
   ${ios ? `<a class="txt mid1" href="${STORE}" target="_blank" rel="noopener">Cài Bark cho máy này</a>` : ''}<button class="big a" id="sv">Xong</button>`);
   const snd = $('#snd'); snd.value = ['horn','alarm','electronic','fanfare','bell'].includes(localStorage.getItem('ctm.sound')) ? localStorage.getItem('ctm.sound') : 'horn'; snd.onchange = () => localStorage.setItem('ctm.sound', snd.value); const nameIt = async () => { const n = $('#nn').value.trim() || 'iPhone kia'; if (M && n !== M.n) { M.n = n; await putData(); who(); } };
@@ -286,7 +286,7 @@ const install = () => {
   else if (ios) app.innerHTML = `<section class="v set">${dots(0)}<h1>Đưa nút chuông ra màn hình chính</h1><div class="art">${artInstall()}</div><ol class="steps">
     <li><span>Bấm nút <b>Chia sẻ</b> ${ic.share} ${alt ? 'trong thanh địa chỉ.' : 'của Safari. Không thấy thì bấm dấu ba chấm trước.'}</span></li>
     <li><span>Kéo xuống, chọn <b>Thêm vào Màn hình chính</b>. Chưa thấy thì bấm <b>Xem thêm</b>.</span></li>
-    <li><span>Bấm <b>Thêm</b>, rồi mở icon <b>Chuông Tìm Máy</b> vừa hiện ra.</span></li></ol>
+    <li><span>Bấm <b>Thêm</b>, rồi mở icon <b>Tìm iPhone</b> vừa hiện ra.</span></li></ol>
     <p class="hint">Ghép máy làm bên trong icon đó, trình duyệt không giữ mã.</p></section>`;
   else return pair();
   if ($('#cp')) $('#cp').onclick = async e => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); e.target.textContent = 'Đã chép'; } catch { e.target.textContent = location.href.split('#')[0]; } };
